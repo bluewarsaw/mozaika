@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mozaika — przekształć zdjęcie w sztukę</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="header__inner">
+      <div class="logo">
+        <span class="logo__icon" aria-hidden="true">◆</span>
+        <div>
+          <h1 class="logo__title">Mozaika</h1>
+          <p class="logo__subtitle">Z foto do sztuki publicznej</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="intro">
+      <p class="intro__text">
+        Wielkie mozaiki na fasadach budynków i w przestrzeniach publicznych —
+        od Pragi po Moskwę, od Wrocławia po Tbilisi — zamieniały codzienność
+        w monumentalną sztukę. Wgraj swoje zdjęcie i zobacz, jak wyglądałoby
+        jako mozaika z tamtych czasów.
+      </p>
+    </section>
+
+    <div class="workspace">
+      <aside class="controls">
+        <div class="panel">
+          <h2 class="panel__title">Twoje zdjęcie</h2>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Wgraj zdjęcie">
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <div class="dropzone__content" id="dropzoneContent">
+              <span class="dropzone__icon" aria-hidden="true">⬆</span>
+              <p class="dropzone__label">Przeciągnij zdjęcie tutaj</p>
+              <p class="dropzone__hint">lub kliknij, aby wybrać plik</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel--disabled" id="settingsPanel">
+          <h2 class="panel__title">Poziom artystyczny</h2>
+          <p class="panel__desc">
+            Im wyższy poziom, tym większe kafelki, mniej kolorów i bardziej
+            abstrakcyjny efekt — jak na murach socrealistycznych osiedli.
+          </p>
+
+          <div class="slider-group">
+            <div class="slider-labels">
+              <span>Wierność</span>
+              <span id="artisticValue">50</span>
+              <span>Abstrakcja</span>
+            </div>
+            <input
+              type="range"
+              id="artisticSlider"
+              min="0"
+              max="100"
+              value="50"
+              disabled
+              aria-label="Poziom artystyczny"
+            >
+          </div>
+
+          <div class="slider-preview">
+            <span class="slider-preview__tag" id="previewTag">Umiarkowany</span>
+          </div>
+
+          <h3 class="panel__subtitle">Paleta kolorów</h3>
+          <div class="palette-grid" id="paletteGrid">
+            <button type="button" class="palette-btn palette-btn--active" data-palette="natural">
+              <span class="palette-btn__swatches">
+                <i style="background:#c45c3e"></i>
+                <i style="background:#2a5a7a"></i>
+                <i style="background:#d4a843"></i>
+                <i style="background:#5a8a5a"></i>
+              </span>
+              <span>Naturalna</span>
+            </button>
+            <button type="button" class="palette-btn" data-palette="socrealist">
+              <span class="palette-btn__swatches">
+                <i style="background:#b83232"></i>
+                <i style="background:#1a4a7a"></i>
+                <i style="background:#e8c040"></i>
+                <i style="background:#f0f0f0"></i>
+              </span>
+              <span>Socrealistyczna</span>
+            </button>
+            <button type="button" class="palette-btn" data-palette="terracotta">
+              <span class="palette-btn__swatches">
+                <i style="background:#a0522d"></i>
+                <i style="background:#cd853f"></i>
+                <i style="background:#8b4513"></i>
+                <i style="background:#deb887"></i>
+              </span>
+              <span>Terakota</span>
+            </button>
+            <button type="button" class="palette-btn" data-palette="monochrome">
+              <span class="palette-btn__swatches">
+                <i style="background:#1a1a1a"></i>
+                <i style="background:#555"></i>
+                <i style="background:#999"></i>
+                <i style="background:#ddd"></i>
+              </span>
+              <span>Monochrom</span>
+            </button>
+          </div>
+
+          <button type="button" class="btn btn--primary" id="downloadBtn" disabled>
+            Pobierz mozaikę
+          </button>
+        </div>
+      </aside>
+
+      <section class="preview">
+        <div class="preview__frame">
+          <div class="preview__placeholder" id="previewPlaceholder">
+            <div class="preview__placeholder-inner">
+              <div class="mosaic-pattern" aria-hidden="true"></div>
+              <p>Twoja mozaika pojawi się tutaj</p>
+            </div>
+          </div>
+          <canvas id="outputCanvas" hidden></canvas>
+          <canvas id="sourceCanvas" hidden></canvas>
+        </div>
+        <div class="preview__compare" id="compareBar" hidden>
+          <label class="compare-toggle">
+            <input type="checkbox" id="compareToggle">
+            <span>Pokaż oryginał</span>
+          </label>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Inspirowane mozaikami na budynkach i w miejscach publicznych byłego bloku wschodniego.</p>
+  </footer>
+
+  <script src="js/mosaic.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
